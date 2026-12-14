@@ -1,0 +1,6 @@
+/* Sports AI Evaluator Base Styles */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+}

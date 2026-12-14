@@ -1,0 +1,7 @@
+{
+  "name": "Sports AI Evaluator",
+  "description": "A deterministic sports talent evaluation system using computer vision analysis, reaction testing, and certificate verification to calculate a composite performance score.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

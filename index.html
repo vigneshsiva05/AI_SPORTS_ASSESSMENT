@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPORTS AI | Pro Evaluator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@500&display=swap');
+        
+        :root {
+            --neon-pink: #d9006b;
+            --neon-blue: #0088ff;
+            --neon-purple: #7c00cc;
+            --neon-green: #15803d;
+            --neon-yellow: #a16207;
+            --bg-color: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Adjusted Mesh Gradient for Light Background */
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(236, 72, 153, 0.03) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 136, 255, 0.05) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(168, 85, 247, 0.03) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(57, 255, 20, 0.02) 0px, transparent 50%);
+            filter: blur(80px);
+            animation: mesh-move 20s ease infinite;
+        }
+
+        @keyframes mesh-move {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05) rotate(1deg); }
+        }
+
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        .font-syncopate { font-family: 'Syncopate', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+        }
+
+        .glass-bright {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .neon-text-pink { text-shadow: 0 0 5px rgba(217, 0, 107, 0.2); color: var(--neon-pink); }
+        .neon-text-blue { text-shadow: 0 0 5px rgba(0, 136, 255, 0.2); color: var(--neon-blue); }
+        .neon-text-green { text-shadow: 0 0 5px rgba(21, 128, 61, 0.2); color: var(--neon-green); }
+
+        .sport-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            background: #ffffff;
+        }
+
+        .sport-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 136, 255, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .scan-laser {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+            position: absolute;
+            animation: laser-move 2.5s ease-in-out infinite;
+            z-index: 20;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        @keyframes laser-move {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .btn-neon {
+            background: linear-gradient(90deg, #4f46e5, #9333ea, #db2777);
+            background-size: 200% auto;
+            transition: 0.5s;
+            color: white !important;
+        }
+        .btn-neon:hover {
+            background-position: right center;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Custom Scrollbar for Light Theme */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+            border: 2px solid #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Global Text Color Overrides for Components using tailwind text-white classes */
+        .text-white { color: #1e293b !important; }
+        .text-white\/80 { color: rgba(30, 41, 59, 0.8) !important; }
+        .text-white\/70 { color: rgba(30, 41, 59, 0.7) !important; }
+        .text-white\/60 { color: rgba(30, 41, 59, 0.6) !important; }
+        .text-white\/50 { color: rgba(30, 41, 59, 0.5) !important; }
+        .text-white\/40 { color: rgba(30, 41, 59, 0.4) !important; }
+        .text-white\/30 { color: rgba(30, 41, 59, 0.3) !important; }
+        .text-white\/20 { color: rgba(30, 41, 59, 0.2) !important; }
+        .text-white\/10 { color: rgba(30, 41, 59, 0.1) !important; }
+        .text-white\/5 { color: rgba(30, 41, 59, 0.05) !important; }
+        
+        /* Specific exceptions for text that must remain white (on dark backgrounds/buttons) */
+        .btn-neon *, .bg-blue-600 *, .bg-blue-500 *, .bg-pink-500 *, .bg-green-500 *, .bg-red-500 *, .text-white-force {
+            color: #ffffff !important;
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
